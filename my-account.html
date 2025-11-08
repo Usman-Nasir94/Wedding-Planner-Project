@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account - BB</title>
+    <link rel="stylesheet" href="my-account.css" />
+    <link rel="stylesheet" href="home.css" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="user-header">
+        <div class="web-logo">
+            <h1 class="BB" style="color: #FF6F3C; font-size: 30px; font-weight: bolder; margin-right: 5px;">BB</h1>
+            <p class="B" style="color: #FF6F3C; font-size: 18px; font-weight: bolder;">B</p>
+            <p style="color: white;">aloons &</p>
+            <p class="B" style="color: #ff6f3c; font-size: 18px; font-weight: bolder; white-space: pre;"> B</p>
+            <p style="color: white;">eyond</p>
+        </div>
+        <div class="user-nav">
+            <button class="nav-btn" id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="profile-card">
+            <div class="profile-img-wrapper">
+                <img src="images/user-avatar.png" alt="Add Photo" class="profile-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="fallback-text">Add Photo</div>
+            </div>
+
+            <div class="profile-info">
+                <h2 id="userName">Usman Khan</h2>
+                <p><strong>Email:</strong> usman@example.com</p>
+                <p><strong>Phone:</strong> +92 300 1234567</p>
+                <p><strong>Member Since:</strong> March 2024</p>
+                <button class="edit-profile-btn">Edit Profile</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bookings Section -->
+    <section class="bookings-section">
+        <h2>My Bookings</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Services</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="userBookings">
+                <tr>
+                    <td>#BB1023</td>
+                    <td>2025-10-15</td>
+                    <td>7:00 PM</td>
+                    <td>Indoor Catering, Photography</td>
+                    <td><span class="status pending">Pending</span></td>
+                    <td><button class="cancel-btn">Cancel</button></td>
+                </tr>
+                <tr>
+                    <td>#BB1024</td>
+                    <td>2025-09-28</td>
+                    <td>6:00 PM</td>
+                    <td>Outdoor Catering, Decoration</td>
+                    <td><span class="status confirmed">Confirmed</span></td>
+                    <td><button class="cancel-btn" disabled>Cancel</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 Balloons & Beyond. All Rights Reserved.</p>
+    </footer>
+    <script src="main.js"></script>
+
+</body>
+
+</html>

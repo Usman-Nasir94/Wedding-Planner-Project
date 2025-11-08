@@ -1,0 +1,40 @@
+.all-services-details {
+    margin-top: 30px;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+}
+
+.service {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    height: 100vh;
+    width: 80vw;
+    gap: 20px;
+}
+
+.service p {
+    text-align: center;
+}
+
+
+
+.service-photos {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.service-photos img {
+    height: 250px;
+    width: 27%;
+    object-fit: cover;
+}

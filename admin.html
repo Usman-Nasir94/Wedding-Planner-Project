@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+  <nav class="admin-navbar">
+            <div class="web-logo">
+                <h1 class="BB" style="color: #FF6F3C;font-size: 30px; font-weight: bolder; margin-right: 5px;">BB</h1>
+                <p class="B" style="color: #FF6F3C; font-size: 18px; font-weight: bolder;">B</p>
+                <p style="color: white;">aloons &</p>
+                <p class="B" style="color: #ff6f3c; font-size: 18px; font-weight: bolder; white-space: pre;"> B</p>
+                <p style="color: white;">eyond</p>
+            </div>
+    <div class="admin-nav-actions">
+      <button id="messages-btn" class="nav-btn">Messages</button>
+      <button id="logout-btn" class="nav-btn logout">Logout</button>
+    </div>
+  </nav>
+
+  <main class="admin-container">
+    <section id="bookings-section" class="admin-section active">
+      <h2>Bookings Management</h2>
+
+      <div class="booking-filters">
+        <button class="filter-btn active">All Bookings</button>
+        <button class="filter-btn">Pending Bookings</button>
+      </div>
+
+      <div class="booking-search">
+        <input type="text" placeholder="Search by name or date..." />
+        <button>Search</button>
+      </div>
+
+      <div class="booking-table-container">
+        <table class="booking-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="booking-list">
+            <tr>
+              <td>Usman Nasir</td>
+              <td>12 Oct 2025</td>
+              <td>Birthday Decoration</td>
+              <td class="status pending">Pending</td>
+              <td>
+                <button class="accept-btn">Accept</button>
+                <button class="reject-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Ali Khan</td>
+              <td>15 Oct 2025</td>
+              <td>Wedding Event</td>
+              <td class="status accepted">Accepted</td>
+              <td>
+                <button class="accept-btn">Accept</button>
+                <button class="reject-btn">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

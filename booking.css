@@ -1,0 +1,135 @@
+:root {
+    --orange: #ff6f3c;
+    --dark: #111;
+    --light-gray: #f8f8f8;
+    --text-gray: #555;
+    --white: #fff;
+}
+
+/* Section layout */
+.booking-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background-color: var(--light-gray);
+}
+
+/* Container */
+.booking-container {
+    background-color: var(--white);
+    padding: 40px 50px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 900px;
+}
+
+/* Headings */
+.booking-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--orange);
+    text-align: center;
+}
+
+.booking-subtext {
+    color: var(--text-gray);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Form structure */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.full-width {
+    flex-direction: column;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Labels and inputs */
+label {
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    padding: 12px 15px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    background: #ededed;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    background: #fff;
+    box-shadow: 0 0 0 2px #ff6f3c30;
+}
+
+/* Checkboxes */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.checkbox-group label {
+    color: #333;
+    font-weight: 400;
+}
+
+/* Button */
+.form-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.submit-btn {
+    background-color: var(--orange);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #e85d2c;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .booking-container {
+        padding: 30px 25px;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .submit-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    background-color: rgb(52, 56, 56);
+    position: relative;
+}
+
+.main-Box {
+    display: flex;
+    height: 90vh;
+    width: 80vw;
+    margin: auto;
+    padding-top: 20px;
+}
+
+
+.main-Box img {
+    height: 100%;
+    width: 50%;
+    object-fit: cover;
+
+}
+
+.background-color {
+    background-color: #FF6F3C;
+    height: 100%;
+    width: 50%;
+}
+
+/* .signup-form {
+    display: none;
+} */
+
+.signup-form,
+.login-form {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    height: 85vh;
+    width: 30vw;
+    border: none;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 40px;
+    right: 25vw;
+}
+
+.signUp-login-swtch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    width: 60%;
+
+}
+
+.signup-btn {
+    cursor: pointer;
+    border: none;
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 5px;
+    background-color: black;
+    color: #fff;
+    height: 100%;
+    width: 50%;
+    padding-top: 10px;
+    padding-bottom: 7px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.login-btn {
+    cursor: pointer;
+    border: none;
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+    height: 100%;
+    width: 50%;
+    padding-top: 10px;
+    padding-bottom: 7px;
+    text-align: center;
+    background-color: rgb(206, 206, 205);
+    font-size: 13px;
+}
+
+
+.login-signup-heading {
+    cursor: default;
+    margin-top: 20px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.login-signup-facebook,
+.login-signup-google {
+    cursor: pointer;
+    box-sizing: border-box;
+    text-align: center;
+    height: 35px;
+    width: 60%;
+    border: 1px solid lightgray;
+    border-radius: 25px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 12px;
+    padding-left: 50px;
+    font-size: 12px;
+}
+
+.seperator {
+    margin-top: 15px;
+    font-size: 12px;
+    cursor: default;
+}
+
+.input-data {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 60%;
+    font-size: 13px;
+}
+
+.input-data input {
+    box-sizing: border-box;
+    height: 30px;
+    width: 100%;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    padding-left: 5px;
+    padding-right: 10px;
+}
+
+.input-data button {
+    height: 30px;
+    width: 75px;
+    background-color: #FF6F3C;
+    border: none;
+    border-radius: 5px;
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: 13px;
+}
+
+
+
+.login-form .signup-btn {
+    background-color: rgb(206, 206, 205);
+}
+
+.login-form .login-btn {
+    background-color: black;
+    color: #fff;
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+
+.active-switch {
+    background-color: #000;
+    color: #fff;
+}
+
+
+
+/* ---------- Responsive Design ---------- */
+
+/* 📱 Responsive for screens between 600px and 1300px */
+@media (max-width: 1250px) and (min-width: 600px) {
+    .container {
+        position: relative;
+    }
+
+    .main-Box {
+        flex-direction: column;
+        width: 90vw;
+        height: auto;
+        padding-top: 0;
+    }
+
+    .main-Box img,
+    .background-color {
+        width: 100%;
+        height: 40vh;
+    }
+
+    .form {
+        position: absolute;
+        top: 10vh;
+        right: 10vw;
+        width: 70vw;
+        height: auto;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .login-signup-facebook,
+    .login-signup-google,
+    .input-data {
+        width: 80%;
+    }
+
+    .input-data input {
+        height: 35px;
+    }
+
+    .input-data button {
+        width: 100px;
+        height: 35px;
+    }
+}
+
+
+
+
+/* Mobile (width <= 600px) */
+@media (max-width: 600px) {
+    .main-Box {
+        width: 100vw;
+        height: auto;
+    }
+
+    .main-Box img,
+    .background-color {
+        display: none;
+        /* hide side panels on small screens */
+    }
+
+    .form {
+        position: absolute;
+        width: 80%;
+        top: 20px;
+        right: 5%;
+        height: 70vh;
+        border-radius: 8px;
+        padding: 20px;
+        margin: auto;
+        margin-top: 10vh;
+    }
+
+    .login-signup-heading {
+        font-size: 20px;
+        margin-bottom: 50px;
+    }
+
+    .signUp-login-swtch {
+        width: 100%;
+        margin-bottom: 30%;
+    }
+
+    .login-signup-facebook,
+    .login-signup-google,
+    .input-data {
+        width: 100%;
+    }
+
+    .input-data button {
+        width: 100%;
+    }
+}
