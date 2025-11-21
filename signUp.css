@@ -35,9 +35,6 @@
     width: 50%;
 }
 
-/* .signup-form {
-    display: none;
-} */
 
 .signup-form,
 .login-form {
@@ -64,35 +61,28 @@
 
 }
 
-.signup-btn {
-    cursor: pointer;
-    border: none;
-    border-bottom-left-radius: 5px;
-    border-top-left-radius: 5px;
-    background-color: black;
-    color: #fff;
-    height: 100%;
-    width: 50%;
-    padding-top: 10px;
-    padding-bottom: 7px;
-    text-align: center;
-    font-size: 13px;
-}
-
+.signup-btn,
 .login-btn {
     cursor: pointer;
     border: none;
-    border-bottom-right-radius: 5px;
-    border-top-right-radius: 5px;
     height: 100%;
     width: 50%;
     padding-top: 10px;
     padding-bottom: 7px;
     text-align: center;
-    background-color: rgb(206, 206, 205);
     font-size: 13px;
+    text-decoration: none;
 }
 
+.signup-btn {
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 5px;
+}
+
+.login-btn {
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+}
 
 .login-signup-heading {
     cursor: default;

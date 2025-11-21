@@ -1,37 +1,16 @@
+import { getCurrentUser, removeCurrentUser } from "./users.js"
+
+
+
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ======= ELEMENTS =======
+
     const loginBtns = document.querySelectorAll('.home-login, .login-btn');
     const signupBtns = document.querySelectorAll('.home-signup, .signup-btn');
     const navbarAuthArea = document.querySelector('.navbar .login-signup');
     const requiresLoginLinks = document.querySelectorAll('.requires-login');
 
-    // ======= USER MANAGEMENT =======
-    function getUsers() {
-        try { return JSON.parse(localStorage.getItem('users') || '[]'); }
-        catch (e) { return []; }
-    }
 
-    function saveUsers(users) {
-        localStorage.setItem('users', JSON.stringify(users));
-    }
-
-    function getCurrentUser() {
-        try {
-            return JSON.parse(localStorage.getItem('currentUser'));
-        } catch {
-            return null;
-        }
-    }
-
-    function setCurrentUser(user) {
-        localStorage.setItem('currentUser', JSON.stringify(user));
-    }
-
-    function logoutUser() {
-        localStorage.removeItem('currentUser');
-        location.reload();
-    }
 
     // ======= NAVBAR UPDATE =======
     function updateNavbar() {
@@ -71,12 +50,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 background: '#ff6f3c',
                 color: '#fff'
             });
-            logoutBtn.addEventListener('click', logoutUser);
+            logoutBtn.addEventListener('click', removeCurrentUser);
 
             container.appendChild(myAccountBtn);
             container.appendChild(logoutBtn);
             navbarAuthArea.appendChild(container);
         } else {
+
             // Show login/signup buttons
             const loginBtn = document.createElement('button');
             loginBtn.textContent = 'Login';
@@ -100,13 +80,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateNavbar();
 
-    // ======= RESTRICTED LINKS =======
+
     requiresLoginLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             const user = getCurrentUser();
             e.preventDefault();
 
-            // Check which button was clicked
+            // check which button was clicked
             const isContact = link.classList.contains('contact');
             const isStartPlanning = link.classList.contains('start-planning');
 
@@ -122,76 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-    
+
 
 
 });
-
-
-
-//    Services cards
-
-
-// const eventCard = document.querySelector('.card1');
-// const otdoorCateringCard = document.querySelector('.card2');
-// const videographyPhotographyCard = document.querySelector('.card3');
-// const foodBeveragesCard = document.querySelector('.card4');
-// const indoorCateringCard = document.querySelector('.card5');
-// const securityServicesCard = document.querySelector('.card6');
-
-// if (eventCard) {
-//     eventCard.addEventListener('click', () => {
-//         sessionStorage.setItem('scrollToService', '.Event-Planning-service');
-//         window.location.href = 'our-services.html';
-//     });
-// }
-// if (otdoorCateringCard) {
-//     otdoorCateringCard.addEventListener('click', () => {
-//         sessionStorage.setItem('scrollToService', '.Outdoor-Catering-service');
-//         window.location.href = 'our-services.html';
-//     });
-// }
-// if (videographyPhotographyCard) {
-//     videographyPhotographyCard.addEventListener('click', () => {
-//         sessionStorage.setItem('scrollToService', '.Videography-service');
-//         window.location.href = 'our-services.html';
-//     });
-// }
-// if (foodBeveragesCard) {
-//     foodBeveragesCard.addEventListener('click', () => {
-//         sessionStorage.setItem('scrollToService', '.Food-Beverages-service');
-//         window.location.href = 'our-services.html';
-//     });
-// }
-// if (indoorCateringCard) {
-//     indoorCateringCard.addEventListener('click', () => {
-//         sessionStorage.setItem('scrollToService', '.Indoor-Catering-service');
-//         window.location.href = 'our-services.html';
-//     });
-// }
-// if (securityServicesCard) {
-//     securityServicesCard.addEventListener('click', () => {
-//         sessionStorage.setItem('scrollToService', '.Security-Services-service');
-//         window.location.href = 'our-services.html';
-//     });
-// }
-
-//  For Our Services Page 
-// document.addEventListener('DOMContentLoaded', () => {
-//     // Get the stored section name (if any)
-//     const targetClass = sessionStorage.getItem('scrollToService');
-
-//     if (targetClass) {
-//         const section = document.querySelector(targetClass);
-//         if (section) {
-//             // Smoothly scroll to that section
-//             section.scrollIntoView({ behavior: 'smooth' });
-//         }
-//         // Remove after scrolling so it doesn’t repeat next time
-//         sessionStorage.removeItem('scrollToService');
-//     }
-// });
-
 
 
 //     service cards
@@ -240,51 +154,27 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// reviews slider
-
-// const leftSlider = document.querySelectorAll('.slide-left');
-// const rightSlider = document.querySelectorAll('.slide-right');
-
-// if(leftSlider){
-//     leftSlider.addEventListener('click', () => {
-
-//     })
-// }
-
-
-
-// === Customer Reviews Slider ===
-document.addEventListener("DOMContentLoaded", () => {
-    const prevBtn = document.querySelector(".reviews-header button:first-child");
-    const nextBtn = document.querySelector(".reviews-header button:last-child");
-    const cardContainer = document.querySelector(".card-container");
-
-    let scrollAmount = 0; // current scroll position
-    const scrollStep = 300; // how many pixels to slide each time (adjust as needed)
-
-    if (prevBtn && nextBtn && cardContainer) {
-        prevBtn.addEventListener("click", () => {
-            cardContainer.scrollBy({
-                left: -scrollStep,
-                behavior: "smooth"
-            });
-        });
-
-        nextBtn.addEventListener("click", () => {
-            cardContainer.scrollBy({
-                left: scrollStep,
-                behavior: "smooth"
-            });
-        });
-    }
-});
-
 //    pointing to work button
 
 const pointingWorkBtn = document.querySelector(".pointing-work-btn");
-
-
-pointingWorkBtn.addEventListener('click', () =>{
+pointingWorkBtn.addEventListener('click', () => {
 
     window.location.href = 'our-work.html';
+});
+
+
+// contact us button footer
+
+const contactBtn = document.querySelector(".requires-login");
+
+
+contactBtn.addEventListener('click', () => {
+    const user = getCurrentUser();
+    if(user){
+window.location.href = 'contact-us.html';
+    }
+    else {
+        alert("login first");
+    }
+    
 });

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login-BB</title>
+    <link rel="stylesheet" href="signUp.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="main-Box">
+            <img src="PNGs/signUpBackgroung.png" alt="">
+            <div class="background-color"></div>
+        </div>
+
+        <form class="login-form form">
+            <div class="signUp-login-swtch">
+                <a class="signup-btn" href="signup.html"
+                    style="background-color:  rgb(206, 206, 205); color: black;">Sign Up</a>
+                <a class="login-btn" href="#" style="background-color: black; color: white;">Log in</a>
+            </div>
+            <p class="login-signup-heading">Log in</p>
+
+            <div class="input-data">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <button style="cursor: pointer;" class="log-in">Log in</button>
+                <p class="login-message" style="display:none; font-size:13px; margin-top:10px;"></p>
+
+
+            </div>
+            <div class="seperator">
+                <p>Or</p>
+            </div>
+
+            <div class="login-signup-facebook"><img class="facebook-logo" src="PNGs/facebook logo.png"
+                    alt="Facebook logo" width="22" height="22">
+                <p>Log in With Facebook</p>
+            </div>
+            <div class="login-signup-google"><img class="google-logo" src="PNGs/google logo.png" alt="G" width="22"
+                    height="22">
+                <p>Log in with Google</p>
+            </div>
+
+        </form>
+    </div>
+
+
+    <script type="module" src="javaScript/login.js"></script>
+
+
+</body>
+
+</html>
