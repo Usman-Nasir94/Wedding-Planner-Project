@@ -1,10 +1,7 @@
-// admin.js
 import { getAllBookings } from "./bookings.js";
 import { getCurrentUser, removeCurrentUser } from "./users.js";
 
-/* ------------------------------
-   ADMIN PAGE INITIALIZATION
---------------------------------*/
+
 document.addEventListener("DOMContentLoaded", () => {
     const user = getCurrentUser();
 
@@ -19,13 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const filterBtns = document.querySelectorAll(".filter-btn");
     const logoutBtn = document.getElementById("logout-btn");
 
-    /* ---- LOGOUT ---- */
+    // logout button
     logoutBtn.addEventListener("click", () => {
         removeCurrentUser();
         window.location.href = "login.html";
     });
 
-    /* ---- RENDER ALL BOOKINGS ---- */
+    //  RENDER ALL BOOKINGS 
     function renderBookings(filter = "all") {
         let bookings = getAllBookings();
 
@@ -60,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
         attachActionEvents();
     }
 
-    /* ---- HANDLE ACCEPT / REJECT ---- */
+    // HANDLE ACCEPT / REJECT
     function attachActionEvents() {
         const acceptButtons = document.querySelectorAll(".accept-btn");
         const rejectButtons = document.querySelectorAll(".reject-btn");
@@ -74,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* ---- UPDATE STATUS IN LOCAL STORAGE ---- */
+    //UPDATE STATUS IN LOCAL STORAGE
     function updateStatus(id, newStatus) {
         let all = getAllBookings();
 
@@ -88,13 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
         renderBookings(getActiveFilter());
     }
 
-    /* ---- HELPER: ACTIVE FILTER ---- */
     function getActiveFilter() {
         const activeBtn = document.querySelector(".filter-btn.active");
         return activeBtn.textContent.trim().includes("Pending") ? "pending" : "all";
     }
-
-    /* ---- FILTER CLICK EVENTS ---- */
     filterBtns.forEach(btn => {
         btn.addEventListener("click", () => {
             filterBtns.forEach(b => b.classList.remove("active"));
@@ -104,11 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /* ---- CAPITALIZE HELPER ---- */
     function capitalize(s) {
         return s.charAt(0).toUpperCase() + s.slice(1);
     }
-
-    /* ---- INITIAL RENDER ---- */
+    
     renderBookings("all");
 });
