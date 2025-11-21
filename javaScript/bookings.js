@@ -1,17 +1,14 @@
 // bookings.js
 import { getCurrentUser } from "./users.js";
 
-/* ---- GET ALL BOOKINGS ---- */
 export function getAllBookings() {
     return JSON.parse(localStorage.getItem("bookings") || "[]");
 }
 
-/* ---- SAVE ALL BOOKINGS ---- */
 function saveAllBookings(bookings) {
     localStorage.setItem("bookings", JSON.stringify(bookings));
 }
 
-/* ---- GET BOOKINGS ONLY FOR LOGGED-IN USER ---- */
 export function getUserBookings() {
     const user = getCurrentUser();
     if (!user) return [];
@@ -20,7 +17,6 @@ export function getUserBookings() {
     return bookings.filter(b => b.userEmail === user.email);
 }
 
-/* ---- CREATE BOOKING ---- */
 export function createBooking(data) {
     const user = getCurrentUser();
     if (!user) return { success: false, message: "You must be logged in." };
@@ -50,7 +46,6 @@ export function createBooking(data) {
     return { success: true, booking: newBooking };
 }
 
-/* ---- CANCEL BOOKING ---- */
 export function cancelBooking(bookingId) {
     let bookings = getAllBookings();
 
